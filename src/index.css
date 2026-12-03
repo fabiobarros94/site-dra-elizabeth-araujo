@@ -332,6 +332,8 @@ button {
 .hero__logo-circle {
   width: 52px;
   height: 52px;
+  flex: 0 0 52px;
+  box-sizing: border-box;
   border-radius: 50%;
   border: 1.5px solid var(--ea-champagne-mid);
   display: flex;
