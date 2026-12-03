@@ -8,6 +8,8 @@ import {
   ChevronDown,
   Mail,
 } from "lucide-react";
+import { locations, faqs, doctorProfile } from "../data/doctorData";
+import { FadeUp, SlideIn, smoothEase } from "./MotionPrimitives";
 
 function InstagramIcon({ size = 16 }) {
   return (
@@ -32,8 +34,6 @@ function FacebookIcon({ size = 16 }) {
     </svg>
   );
 }
-import { locations, faqs, doctorProfile } from "../data/doctorData";
-import { FadeUp, smoothEase } from "./MotionPrimitives";
 
 function buildWhatsAppUrl(number, message) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
@@ -45,44 +45,54 @@ export default function LocationsAndFaq() {
 
   return (
     <>
-      {/* Locations Section */}
-      <section id="locais" className="locations">
-        <div className="container">
-          <FadeUp className="section-header section-header--center">
-            <span className="eyebrow eyebrow--navy">Agendamento & Unidades</span>
-            <h2 className="section-heading">
-              Locais de <em>atendimento</em>
-            </h2>
-            <p className="section-lead">
-              Escolha a unidade de sua preferência em Recife ou agende sua
-              Teleconsulta para atendimento online em todo o Brasil.
-            </p>
-          </FadeUp>
+      {/* 7. LOCAIS DE ATENDIMENTO (Deep Navy Rounded Shell) */}
+      <section id="locais" className="locations-section">
+        <div className="locations-shell">
+          <SlideIn direction="left" className="locations__photo">
+            <img
+              src="/images/studio/locais-retrato.jpg"
+              alt="Dra. Elizabeth Araújo — Locais de Atendimento"
+            />
+          </SlideIn>
 
-          <div className="locations__grid">
-            {locations.map((loc, idx) => (
-              <FadeUp key={loc.id} delay={idx * 0.08} className="grid-card-wrap">
+          <SlideIn direction="right">
+            <span className="section-badge">Localização e Agendamento</span>
+            <h2
+              className="editorial-heading editorial-heading--light"
+              style={{ marginTop: "16px", fontSize: "clamp(1.85rem, 3.2vw, 2.65rem)" }}
+            >
+              Seu cuidado, em espaços pensados para <em>receber você.</em>
+            </h2>
+            <p
+              style={{
+                color: "rgba(255,255,255,0.78)",
+                marginTop: "12px",
+                fontSize: "0.95rem",
+              }}
+            >
+              Escolha a unidade de sua preferência em Recife ou agende sua
+              Teleconsulta para todo o Brasil.
+            </p>
+
+            <div className="locations__cards">
+              {locations.map((loc) => (
                 <article
-                  className={`location-card ${
-                    loc.isOnline ? "location-card--online" : ""
-                  }`}
+                  key={loc.id}
+                  className={`loc-card ${loc.isOnline ? "loc-card--online" : ""}`}
                 >
                   <div>
-                    <div className="location-card__top">
-                      <span className="location-card__icon">
-                        {loc.isOnline ? <Video size={22} /> : <MapPin size={22} />}
+                    <div className="loc-card__top">
+                      <span style={{ color: loc.isOnline ? "var(--ea-navy-900)" : "var(--ea-pin)" }}>
+                        {loc.isOnline ? <Video size={18} /> : <MapPin size={18} />}
                       </span>
-                      <span className="location-card__badge">{loc.badge}</span>
+                      <span className="loc-card__badge">{loc.badge}</span>
                     </div>
-
-                    <h3 className="location-card__name">{loc.name}</h3>
-                    <p className="location-card__neighborhood">
-                      {loc.neighborhood}
-                    </p>
-                    <p className="location-card__address">{loc.address}</p>
+                    <h3 className="loc-card__name">{loc.name}</h3>
+                    <p className="loc-card__sub">{loc.neighborhood}</p>
+                    <p className="loc-card__addr">{loc.address}</p>
                   </div>
 
-                  <div className="location-card__actions">
+                  <div className="loc-card__actions">
                     <a
                       href={buildWhatsAppUrl(
                         loc.whatsappNumber,
@@ -90,9 +100,9 @@ export default function LocationsAndFaq() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-whatsapp"
+                      className="btn-wpp"
                     >
-                      <MessageCircle size={17} />
+                      <MessageCircle size={15} />
                       {loc.phoneDisplay}
                     </a>
 
@@ -103,172 +113,124 @@ export default function LocationsAndFaq() {
                         rel="noopener noreferrer"
                         className="btn-map"
                       >
-                        <ExternalLink size={15} />
-                        Ver no Mapa
+                        <ExternalLink size={13} />
+                        Mapa
                       </a>
                     )}
                   </div>
                 </article>
-              </FadeUp>
-            ))}
-          </div>
+              ))}
+            </div>
+          </SlideIn>
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section id="duvidas" className="faq">
-        <div className="container faq__wrap">
-          <FadeUp className="section-header section-header--center">
-            <span className="eyebrow eyebrow--navy">Tire suas Dúvidas</span>
-            <h2 className="section-heading">
-              Perguntas <em>frequentes</em>
-            </h2>
-          </FadeUp>
-
-          <div className="faq__list">
-            {faqs.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <FadeUp key={item.question} delay={idx * 0.05}>
-                  <div className="faq-item">
-                    <button
-                      type="button"
-                      className="faq-item__trigger"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    >
-                      <span>{item.question}</span>
-                      <ChevronDown
-                        size={20}
-                        className={`faq-item__icon ${
-                          isOpen ? "faq-item__icon--open" : ""
-                        }`}
-                      />
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.35, ease: smoothEase }}
-                          className="faq-item__content"
-                        >
-                          <p className="faq-item__answer">{item.answer}</p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                </FadeUp>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="footer">
+      {/* 8. DÚVIDAS FREQUENTES + FOOTER (Solid Deep Navy to Bottom) */}
+      <section id="duvidas" className="faq-footer-shell">
         <div className="container">
-          <div className="footer__grid">
-            <div>
-              <div className="footer__brand">
-                <span className="footer__monogram">
-                  {doctorProfile.monogram}
+          <div className="faq__wrap">
+            <FadeUp className="section-header-center">
+              <span className="section-badge">Dúvidas Frequentes</span>
+              <h2 className="editorial-heading editorial-heading--light">
+                Antes de agendar, talvez você <em>queira saber...</em>
+              </h2>
+            </FadeUp>
+
+            <div className="faq__list">
+              {faqs.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <FadeUp key={item.question} delay={idx * 0.05}>
+                    <div className="faq-item">
+                      <button
+                        type="button"
+                        className="faq-item__trigger"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                      >
+                        <span>{item.question}</span>
+                        <ChevronDown
+                          size={20}
+                          className={`faq-item__icon ${
+                            isOpen ? "faq-item__icon--open" : ""
+                          }`}
+                        />
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.35, ease: smoothEase }}
+                            style={{ overflow: "hidden" }}
+                          >
+                            <p className="faq-item__answer">{item.answer}</p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  </FadeUp>
+                );
+              })}
+            </div>
+          </div>
+
+          <footer className="footer-bar">
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <span
+                className="navbar__monogram"
+                style={{
+                  background: "transparent",
+                  color: "var(--ea-champagne-light)",
+                }}
+              >
+                {doctorProfile.monogram}
+              </span>
+              <div>
+                <strong style={{ display: "block", fontSize: "1rem" }}>
+                  {doctorProfile.name}
+                </strong>
+                <span style={{ fontSize: "0.78rem", color: "rgba(255,255,255,0.68)" }}>
+                  {doctorProfile.crm} · {doctorProfile.title} · Recife/PE
                 </span>
-                <div>
-                  <strong style={{ display: "block", fontSize: "1.15rem" }}>
-                    {doctorProfile.name}
-                  </strong>
-                  <span
-                    style={{
-                      fontSize: "0.78rem",
-                      color: "rgba(255,255,255,0.68)",
-                    }}
-                  >
-                    {doctorProfile.crm} · {doctorProfile.title}
-                  </span>
-                </div>
               </div>
-              <p className="footer__desc">
-                Cuidado médico especializado em Reprodução Humana, Fertilidade,
-                Endometriose, SOP e Anticoncepção. Recife/PE e Teleconsulta.
-              </p>
             </div>
 
-            <div>
-              <h3 className="footer__heading">Navegação</h3>
-              <ul className="footer__links">
-                <li>
-                  <a href="#inicio">Início</a>
-                </li>
-                <li>
-                  <a href="#especialidades">Especialidades</a>
-                </li>
-                <li>
-                  <a href="#sobre">Sobre a Dra. Elizabeth</a>
-                </li>
-                <li>
-                  <a href="#locais">Locais de Atendimento</a>
-                </li>
-                <li>
-                  <a href="#duvidas">Dúvidas Frequentes</a>
-                </li>
-              </ul>
+            <div className="footer-bar__socials">
+              <a
+                href={doctorProfile.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <InstagramIcon size={16} />
+                {doctorProfile.instagram.handle}
+              </a>
+              <a
+                href={doctorProfile.youtube.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <YoutubeIcon size={16} />
+                YouTube
+              </a>
+              <a
+                href={doctorProfile.facebook.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FacebookIcon size={16} />
+                Facebook
+              </a>
+              <a href={`mailto:${doctorProfile.email}`}>
+                <Mail size={16} />
+                {doctorProfile.email}
+              </a>
             </div>
-
-            <div>
-              <h3 className="footer__heading">Canais & Redes</h3>
-              <ul className="footer__links">
-                <li>
-                  <a
-                    href={doctorProfile.instagram.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <InstagramIcon size={16} />
-                    {doctorProfile.instagram.handle}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={doctorProfile.youtube.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <YoutubeIcon size={16} />
-                    YouTube ({doctorProfile.youtube.handle})
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={doctorProfile.facebook.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <FacebookIcon size={16} />
-                    Facebook
-                  </a>
-                </li>
-                <li>
-                  <a href={`mailto:${doctorProfile.email}`}>
-                    <Mail size={16} />
-                    {doctorProfile.email}
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="footer__bottom">
-            <span>
-              © {new Date().getFullYear()} {doctorProfile.name}. Todos os
-              direitos reservados.
-            </span>
-            <span>{doctorProfile.crm} · Recife – Pernambuco</span>
-          </div>
+          </footer>
         </div>
-      </footer>
+      </section>
 
       {/* Floating WhatsApp Quick Selector */}
       <AnimatePresence>

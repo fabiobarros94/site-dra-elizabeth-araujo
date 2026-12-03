@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Raw high-res source photos (optimized copies live in public/images/studio/)
+drive-download-*

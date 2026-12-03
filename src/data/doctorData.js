@@ -19,29 +19,22 @@ export const doctorProfile = {
   facebook: {
     url: "https://www.facebook.com/share/19LAW8yDkJ/",
   },
-  mapsDefault: "https://maps.app.goo.gl/rKHpkXuJ5BaEQXho6",
 };
 
-export const pillars = [
-  {
-    number: "01",
-    title: "Escuta Acolhedora",
-    description:
-      "Cada história é única. Consultas sem pressa para compreender seus objetivos reprodutivos, sintomas e momento de vida.",
-  },
-  {
-    number: "02",
-    title: "Medicina Baseada em Evidências",
-    description:
-      "Protocolos atualizados pelas principais diretrizes nacionais e internacionais em Ginecologia e Reprodução Assistida.",
-  },
-  {
-    number: "03",
-    title: "Jornada Compartilhada",
-    description:
-      "Clareza em cada diagnóstico e autonomia nas decisões, com acompanhamento próximo do planejamento ao pós-tratamento.",
-  },
-];
+export const conceptSection = {
+  badge: "Ciência e Acolhimento",
+  title: "A sua fertilidade e saúde íntima merecem um olhar único.",
+  paragraphs: [
+    "Cuidar da saúde feminina e do projeto de construir uma família vai muito além de analisar exames isolados. Envolve compreender o seu tempo, sua história clínica e seus objetivos pessoais.",
+    "Em cada consulta, unimos precisão diagnóstica, protocolos atualizados em Reprodução Humana e Ginecologia Clínica e uma escuta verdadeiramente acolhedora — sem pressa e sem julgamentos.",
+    "Seja para preservar a fertilidade, investigar dificuldades para engravidar ou conquistar alívio na endometriose e na SOP, cada decisão é compartilhada com clareza e segurança.",
+  ],
+  image: "/images/studio/conceito-cha.jpg",
+  pills: [
+    "Cuidado humano e preciso",
+    "Cada história merece escuta",
+  ],
+};
 
 export const specialties = [
   {
@@ -54,7 +47,7 @@ export const specialties = [
     highlights: [
       "Investigação de infertilidade conjugal",
       "Fertilização In Vitro (FIV) e IIU",
-      "Planejamento para casais homoafetivos e produção independente",
+      "Casais homoafetivos e produção independente",
     ],
   },
   {
@@ -63,7 +56,7 @@ export const specialties = [
     title: "Preservação da Fertilidade",
     subtitle: "Autonomia sobre o seu tempo biológico",
     description:
-      "Congelamento de óvulos e embriões com protocolos seguros de estimulação ovariana, garantindo tranquilidade para quem deseja planejar a maternidade no momento ideal ou antes de tratamentos oncológicos.",
+      "Congelamento de óvulos e embriões com protocolos seguros de estimulação ovariana, garantindo tranquilidade para quem deseja planejar a maternidade no momento ideal.",
     highlights: [
       "Congelamento de óvulos (criopreservação)",
       "Avaliação de hormônio antimülleriano (AMH)",
@@ -76,7 +69,7 @@ export const specialties = [
     title: "Endometriose & Dor Pélvica",
     subtitle: "Alívio da dor e proteção da fertilidade",
     description:
-      "Abordagem integrada para diagnóstico precoce, mapeamento por imagem, controle clínico dos sintomas e estratégias reprodutivas para mulheres com endometriose que desejam engravidar.",
+      "Abordagem integrada para diagnóstico precoce, mapeamento por imagem, controle clínico dos sintomas e estratégias reprodutivas para mulheres com endometriose.",
     highlights: [
       "Controle de cólicas intensas e dor pélvica",
       "Manejo clínico hormonal individualizado",
@@ -86,10 +79,10 @@ export const specialties = [
   {
     id: "sop",
     category: "Ginecologia Clínica",
-    title: "Síndrome dos Ovários Policísticos (SOP)",
+    title: "Síndrome dos Ovários Policísticos",
     subtitle: "Equilíbrio hormonal, metabólico e ovulatório",
     description:
-      "Tratamento completo da SOP/SOMP com foco na regularização do ciclo menstrual, controle de sintomas hiperandrogênicos (acne e hirsutismo), resistência insulínica e indução segura da ovulação.",
+      "Tratamento completo da SOP/SOMP com foco na regularização do ciclo menstrual, controle de sintomas hiperandrogênicos, resistência insulínica e indução segura da ovulação.",
     highlights: [
       "Regulação do ciclo menstrual",
       "Abordagem metabólica e hormonal",
@@ -115,7 +108,7 @@ export const specialties = [
     title: "Ginecologia Preventiva & Climatério",
     subtitle: "Cuidado integral em todas as idades",
     description:
-      "Acompanhamento ginecológico de rotina, rastreamento preventivo, saúde íntima, tratamento de infecções recorrentes e condução acolhedora da transição menopáusica e climatério.",
+      "Acompanhamento ginecológico de rotina, rastreamento preventivo, saúde íntima, tratamento de infecções recorrentes e condução acolhedora da transição menopáusica.",
     highlights: [
       "Check-up ginecológico e preventivo",
       "Saúde vaginal e tratamento de vulvovaginites",
@@ -124,26 +117,57 @@ export const specialties = [
   },
 ];
 
-export const journeySteps = [
+export const consultationSteps = [
   {
-    step: "01",
-    title: "Acolhimento e História Clínica",
-    text: "Conversa detalhada sobre seu histórico de saúde, rotina, exames anteriores e expectativas reprodutivas ou ginecológicas.",
+    number: "01",
+    title: "Primeiro, entender você",
+    description:
+      "Uma escuta atenta e sem pressa sobre sua história, seus ciclos, suas tentativas, dúvidas e desejos — porque nenhum protocolo funciona sem contexto humano.",
   },
   {
-    step: "02",
-    title: "Investigação Direcionada",
-    text: "Solicitação criteriosa de exames hormonais, ultrassonográficos e genéticos necessários — sem excessos, com precisão.",
+    number: "02",
+    title: "Depois, investigar com precisão",
+    description:
+      "Solicitação criteriosa de exames hormonais, reserva ovariana e avaliação por imagem, evitando excessos e focando no que realmente traz respostas.",
   },
   {
-    step: "03",
-    title: "Plano Terapêutico Sob Medida",
-    text: "Definição conjunta da melhor conduta: acompanhamento clínico, preservação da fertilidade ou reprodução assistida.",
+    number: "03",
+    title: "Só então, construir o seu plano",
+    description:
+      "Definição compartilhada da melhor conduta — seja acompanhamento clínico, preservação da fertilidade ou reprodução assistida — com suporte próximo em cada etapa.",
+  },
+];
+
+export const galleryPhotos = [
+  {
+    src: "/images/studio/galeria-escuta.jpg",
+    alt: "Dra. Elizabeth Araújo em atendimento no consultório",
+    caption: "Escuta atenta e individualizada",
   },
   {
-    step: "04",
-    title: "Acompanhamento Contínuo",
-    text: "Suporte próximo em cada etapa do ciclo ou tratamento, presencialmente em Recife ou por teleconsulta.",
+    src: "/images/studio/galeria-janela.jpg",
+    alt: "Dra. Elizabeth Araújo de blazer branco",
+    caption: "Leveza, ética e acolhimento",
+  },
+  {
+    src: "/images/studio/galeria-acolhimento.jpg",
+    alt: "Dra. Elizabeth Araújo em momento de acolhimento com chá",
+    caption: "Consultório pensado para o seu conforto",
+  },
+  {
+    src: "/images/studio/galeria-verde-perfil.jpg",
+    alt: "Retrato editorial Dra. Elizabeth Araújo",
+    caption: "Rigor científico em cada conduta",
+  },
+  {
+    src: "/images/studio/galeria-sentada.jpg",
+    alt: "Dra. Elizabeth Araújo em retrato de estúdio",
+    caption: "Compromisso com a saúde da mulher",
+  },
+  {
+    src: "/images/studio/galeria-branco.jpg",
+    alt: "Dra. Elizabeth Araújo de blazer branco",
+    caption: "Acompanhamento em todas as fases",
   },
 ];
 
@@ -170,7 +194,8 @@ export const locations = [
     whatsappNumber: "5581981593160",
     whatsappMessage:
       "Olá, gostaria de marcar uma consulta com a Drª Elizabeth Araújo na Rede Geare.",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Rui+Barbosa,+472,+Gracas,+Recife,+PE",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Av.+Rui+Barbosa,+472,+Gracas,+Recife,+PE",
     badge: "Atendimento Presencial",
     isOnline: false,
   },
@@ -227,6 +252,6 @@ export const faqs = [
   {
     question: "Como agendar minha consulta em uma das unidades de Recife?",
     answer:
-      "Você pode escolher a unidade mais conveniente (Art Fértil nas Graças/Parnamirim, Rede Geare nas Graças ou Clínica Donare no Pina) na seção Locais de Atendimento e clicar diretamente no botão do WhatsApp correspondente para verificar os horários disponíveis.",
+      "Você pode escolher a unidade mais conveniente (Art Fértil em Parnamirim, Rede Geare nas Graças ou Clínica Donare no Pina) na seção Locais de Atendimento e clicar diretamente no botão do WhatsApp correspondente para verificar os horários disponíveis.",
   },
 ];

@@ -1,14 +1,15 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import { Menu, X, Calendar } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { doctorProfile } from "../data/doctorData";
 import { smoothEase } from "./MotionPrimitives";
 
 const navLinks = [
-  { label: "Início", href: "#inicio" },
-  { label: "Especialidades", href: "#especialidades" },
+  { label: "Conceito", href: "#conceito" },
+  { label: "Tratamentos", href: "#especialidades" },
+  { label: "Diferenciais", href: "#diferenciais" },
   { label: "Sobre", href: "#sobre" },
-  { label: "Jornada", href: "#jornada" },
+  { label: "Galeria", href: "#galeria" },
   { label: "Locais", href: "#locais" },
   { label: "Dúvidas", href: "#duvidas" },
 ];
@@ -54,9 +55,11 @@ export default function Navbar() {
             </ul>
           </nav>
 
-          <a href="#locais" className="btn-primary navbar__cta">
-            <Calendar size={16} />
-            Agendar Consulta
+          <a href="#locais" className="cta-pill navbar__cta" style={{ padding: "6px 6px 6px 18px", fontSize: "0.78rem" }}>
+            Agendar
+            <span className="cta-pill__circle" style={{ width: 30, height: 30 }}>
+              <ArrowUpRight size={15} />
+            </span>
           </a>
 
           <button
@@ -77,7 +80,7 @@ export default function Navbar() {
               transition={{ duration: 0.35, ease: smoothEase }}
               style={{
                 background: "rgba(243, 246, 243, 0.98)",
-                borderBottom: "1px solid rgba(122, 150, 130, 0.25)",
+                borderBottom: "1px solid rgba(212, 175, 122, 0.35)",
                 overflow: "hidden",
               }}
             >
@@ -97,9 +100,9 @@ export default function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     style={{
                       padding: "10px 4px",
-                      fontSize: "1.05rem",
+                      fontSize: "1.02rem",
                       fontWeight: 600,
-                      borderBottom: "1px solid rgba(122, 150, 130, 0.14)",
+                      borderBottom: "1px solid rgba(212, 175, 122, 0.2)",
                     }}
                   >
                     {link.label}
@@ -108,11 +111,13 @@ export default function Navbar() {
                 <a
                   href="#locais"
                   onClick={() => setMobileOpen(false)}
-                  className="btn-primary"
-                  style={{ marginTop: "8px" }}
+                  className="cta-pill"
+                  style={{ marginTop: "8px", justifyContent: "space-between" }}
                 >
-                  <Calendar size={16} />
                   Agendar Consulta
+                  <span className="cta-pill__circle">
+                    <ArrowUpRight size={16} />
+                  </span>
                 </a>
               </div>
             </motion.div>

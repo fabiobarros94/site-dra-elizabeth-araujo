@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
-import { specialties } from "../data/doctorData";
+import { specialties, doctorProfile } from "../data/doctorData";
 import { FadeUp, smoothEase } from "./MotionPrimitives";
 
 const categories = ["Todas", "Reprodução Humana", "Ginecologia Clínica"];
@@ -17,12 +17,12 @@ export default function Specialties() {
   return (
     <section id="especialidades" className="specialties">
       <div className="container">
-        <FadeUp className="section-header">
-          <span className="eyebrow eyebrow--navy">Áreas de Atuação</span>
-          <h2 className="section-heading">
+        <FadeUp className="section-header-center">
+          <span className="section-badge">Áreas de Atuação e Tratamentos</span>
+          <h2 className="editorial-heading">
             Cuidado especializado em cada etapa da <em>vida da mulher</em>
           </h2>
-          <p className="section-lead">
+          <p>
             Do planejamento reprodutivo e tratamentos de fertilidade ao cuidado
             ginecológico completo, com condutas baseadas em ciência e empatia.
           </p>
@@ -69,7 +69,12 @@ export default function Specialties() {
                 className="spec-card"
               >
                 <div>
-                  <span className="spec-card__tag">{item.category}</span>
+                  <div className="spec-card__top-row">
+                    <span className="spec-card__monogram">
+                      {doctorProfile.monogram}
+                    </span>
+                    <span className="spec-card__tag">{item.category}</span>
+                  </div>
                   <h3 className="spec-card__title">{item.title}</h3>
                   <p className="spec-card__subtitle">{item.subtitle}</p>
                   <p className="spec-card__desc">{item.description}</p>
@@ -78,7 +83,7 @@ export default function Specialties() {
                 <ul className="spec-card__list">
                   {item.highlights.map((h) => (
                     <li key={h}>
-                      <CheckCircle2 size={16} />
+                      <CheckCircle2 size={15} />
                       <span>{h}</span>
                     </li>
                   ))}
