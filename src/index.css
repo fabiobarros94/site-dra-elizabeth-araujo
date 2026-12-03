@@ -868,16 +868,6 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-.specialties,
-.differentials,
-.about,
-.gallery,
-.locations-section,
-.faq-footer-shell {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
-}
-
 /* ==================== 7. LOCALIZAÇÃO E AGENDAMENTO (Deep Navy Rounded Card) ==================== */
 .locations-section {
   padding: 24px 24px 64px;
