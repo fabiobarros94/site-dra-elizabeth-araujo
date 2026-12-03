@@ -29,7 +29,7 @@ export const conceptSection = {
     "Em cada consulta, unimos precisão diagnóstica, protocolos atualizados em Reprodução Humana e Ginecologia Clínica e uma escuta verdadeiramente acolhedora — sem pressa e sem julgamentos.",
     "Seja para preservar a fertilidade, investigar dificuldades para engravidar ou conquistar alívio na endometriose e na SOP, cada decisão é compartilhada com clareza e segurança.",
   ],
-  image: "/images/studio/conceito-cha.jpg",
+  image: "/images/studio/conceito-cha.webp",
   pills: [
     "Cuidado humano e preciso",
     "Cada história merece escuta",
@@ -140,32 +140,32 @@ export const consultationSteps = [
 
 export const galleryPhotos = [
   {
-    src: "/images/studio/galeria-escuta.jpg",
+    src: "/images/studio/galeria-escuta.webp",
     alt: "Dra. Elizabeth Araújo em atendimento no consultório",
     caption: "Escuta atenta e individualizada",
   },
   {
-    src: "/images/studio/galeria-janela.jpg",
+    src: "/images/studio/galeria-janela.webp",
     alt: "Dra. Elizabeth Araújo de blazer branco",
     caption: "Leveza, ética e acolhimento",
   },
   {
-    src: "/images/studio/galeria-acolhimento.jpg",
+    src: "/images/studio/galeria-acolhimento.webp",
     alt: "Dra. Elizabeth Araújo em momento de acolhimento com chá",
     caption: "Consultório pensado para o seu conforto",
   },
   {
-    src: "/images/studio/galeria-verde-perfil.jpg",
+    src: "/images/studio/galeria-verde-perfil.webp",
     alt: "Retrato editorial Dra. Elizabeth Araújo",
     caption: "Rigor científico em cada conduta",
   },
   {
-    src: "/images/studio/galeria-sentada.jpg",
+    src: "/images/studio/galeria-sentada.webp",
     alt: "Dra. Elizabeth Araújo em retrato de estúdio",
     caption: "Compromisso com a saúde da mulher",
   },
   {
-    src: "/images/studio/galeria-branco.jpg",
+    src: "/images/studio/galeria-branco.webp",
     alt: "Dra. Elizabeth Araújo de blazer branco",
     caption: "Acompanhamento em todas as fases",
   },

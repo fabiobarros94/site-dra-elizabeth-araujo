@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
+import { motion, AnimatePresence, useScroll } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { doctorProfile } from "../data/doctorData";
 import { smoothEase } from "./MotionPrimitives";
@@ -18,11 +18,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 26,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -32,7 +27,7 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.div className="scroll-progress" style={{ scaleX }} />
+      <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} />
       <header className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
         <div className="container navbar__inner">
           <a href="#inicio" className="navbar__brand">

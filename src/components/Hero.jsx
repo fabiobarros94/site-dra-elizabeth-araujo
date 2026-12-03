@@ -93,8 +93,12 @@ export default function Hero() {
           >
             <div className="hero__bg-layer">
               <img
-                src="/images/studio/hero-bg-verde.jpg"
+                src="/images/studio/hero-bg-verde.webp"
                 alt="Dra. Elizabeth Araújo — Retrato editorial"
+                width="900"
+                height="1350"
+                decoding="async"
+                fetchPriority="high"
               />
               <div className="hero__bg-tint" aria-hidden="true" />
               <span className="hero__vertical-mark" aria-hidden="true">
@@ -103,9 +107,13 @@ export default function Hero() {
             </div>
 
             <img
-              src="/images/foto-elizabeth-cutout.png"
+              src="/images/foto-elizabeth-cutout.webp"
               alt="Dra. Elizabeth Araújo — Ginecologia e Reprodução Humana"
               className="hero__fg-photo"
+              width="682"
+              height="1024"
+              decoding="async"
+              fetchPriority="high"
             />
           </motion.div>
         </div>
@@ -118,6 +126,10 @@ export default function Hero() {
             <img
               src={conceptSection.image}
               alt="Dra. Elizabeth Araújo em atendimento acolhedor"
+              width="900"
+              height="1350"
+              loading="lazy"
+              decoding="async"
             />
             <div className="concept__pills">
               {conceptSection.pills.map((pill) => (

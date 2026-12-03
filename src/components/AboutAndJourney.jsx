@@ -56,8 +56,12 @@ export default function AboutAndJourney() {
             <SlideIn direction="left">
               <div className="about__photo-frame">
                 <img
-                  src="/images/studio/sobre-consultorio.jpg"
+                  src="/images/studio/sobre-consultorio.webp"
                   alt="Dra. Elizabeth Araújo no consultório"
+                  width="900"
+                  height="1350"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="concept__pills">
                   <span className="glass-pill">
@@ -122,21 +126,27 @@ export default function AboutAndJourney() {
           </FadeUp>
 
           <div className="gallery__grid">
-            {galleryPhotos.map((photo, idx) => (
-              <FadeUp key={photo.src} delay={idx * 0.06}>
-                <div
-                  className="gallery-item"
-                  onClick={() => setSelectedPhoto(photo)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") setSelectedPhoto(photo);
-                  }}
-                >
-                  <img src={photo.src} alt={photo.alt} loading="lazy" />
-                  <span className="gallery-item__caption">{photo.caption}</span>
-                </div>
-              </FadeUp>
+            {galleryPhotos.map((photo) => (
+              <div
+                key={photo.src}
+                className="gallery-item"
+                onClick={() => setSelectedPhoto(photo)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") setSelectedPhoto(photo);
+                }}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width="900"
+                  height="1350"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="gallery-item__caption">{photo.caption}</span>
+              </div>
             ))}
           </div>
         </div>

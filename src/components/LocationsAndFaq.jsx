@@ -50,8 +50,12 @@ export default function LocationsAndFaq() {
         <div className="locations-shell">
           <SlideIn direction="left" className="locations__photo">
             <img
-              src="/images/studio/locais-retrato.jpg"
+              src="/images/studio/locais-retrato.webp"
               alt="Dra. Elizabeth Araújo — Locais de Atendimento"
+              width="900"
+              height="1350"
+              loading="lazy"
+              decoding="async"
             />
           </SlideIn>
 
