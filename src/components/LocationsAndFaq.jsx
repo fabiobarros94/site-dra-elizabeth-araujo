@@ -232,6 +232,19 @@ export default function LocationsAndFaq() {
                 {doctorProfile.email}
               </a>
             </div>
+
+            <p className="footer-bar__credit">
+              Site criado e mantido por <strong>ENGSOFT BRAZIL</strong> · CNPJ
+              60.182.089/0001-86 ·{" "}
+              <a
+                href="https://wa.me/5581982776502"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Fale com a ENGSOFT BRAZIL pelo WhatsApp"
+              >
+                WhatsApp
+              </a>
+            </p>
           </footer>
         </div>
       </section>

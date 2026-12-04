@@ -1093,6 +1093,24 @@ button {
   color: var(--ea-champagne-light);
 }
 
+.footer-bar__credit {
+  flex: 0 0 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.footer-bar__credit a {
+  color: var(--ea-champagne-light);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-bar__credit a:hover {
+  color: #ffffff;
+}
+
 /* Floating WhatsApp */
 .fab-whatsapp {
   position: fixed;
